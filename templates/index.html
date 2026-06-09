@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CodeAlpha — FAQ Chatbot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="layout">
+
+    <!-- ── Sidebar ───────────────────────────────────── -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="bot-avatar" aria-hidden="true">🤖</div>
+        <h1 class="bot-name">CodeAlpha</h1>
+        <p class="bot-desc">FAQ Assistant</p>
+        <div class="status-pill">
+          <span class="status-dot"></span> Online
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="section-label">Suggested questions</p>
+        <div id="suggestedList" class="suggested-list">
+          <!-- Populated by JS -->
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <p class="powered-by">Powered by NLTK + TF-IDF</p>
+      </div>
+    </aside>
+
+    <!-- ── Chat window ───────────────────────────────── -->
+    <main class="chat-window">
+
+      <header class="chat-header">
+        <div class="header-info">
+          <span class="header-name">CodeAlpha FAQ Bot</span>
+          <span class="header-sub">Ask me anything about our internship program</span>
+        </div>
+        <button class="btn-clear-chat" id="clearChat" title="Clear chat" aria-label="Clear conversation">
+          ↺ New chat
+        </button>
+      </header>
+
+      <!-- Messages -->
+      <div class="messages" id="messages" role="log" aria-live="polite">
+        <!-- Welcome message injected by JS -->
+      </div>
+
+      <!-- Input bar -->
+      <div class="input-bar">
+        <textarea
+          id="userInput"
+          placeholder="Type your question here…"
+          rows="1"
+          maxlength="500"
+          aria-label="Your message"
+        ></textarea>
+        <button class="btn-send" id="sendBtn" aria-label="Send message">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
